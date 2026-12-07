@@ -58,29 +58,67 @@ namespace Assignment_01_OOP_C50
 
             #region 2.Ceate a Shipment struct
 
-            DeliveryAddress address =
-                new DeliveryAddress("Cairo", "Nasr Street", 10);
+            //DeliveryAddress address =
+            //    new DeliveryAddress("Cairo", "Nasr Street", 10);
 
-            Shipment shipment = new Shipment(
-                "SH1001",
-                "Laptop",
-                5,
-                20m,
-                address
+            //Shipment shipment = new Shipment(
+            //    "SH1001",
+            //    "Laptop",
+            //    5,
+            //    20m,
+            //    address
+            //);
+
+            //shipment.PrintShipment();
+
+            //shipment.UpdateDeliveryFee(30m);
+
+            //Console.WriteLine(" After Updating ");
+
+            //shipment.PrintShipment();
+            #endregion
+
+
+
+            #region Create a DeliveryCenter struct 
+
+            DeliveryCenter center = new DeliveryCenter();
+
+            DeliveryAddress address = new DeliveryAddress("Cairo", "Nasr Street", 10);
+
+            Shipment shipment1 = new Shipment(
+                "SH1001", "Laptop", 5, 20m, address
             );
 
-            shipment.PrintShipment();
+            Shipment shipment2 = new Shipment(
+                "SH1002", "Mobile", 2, 15m, address
+            );
 
-            shipment.UpdateDeliveryFee(30m);
+            Console.WriteLine(center.AddShipment(shipment1));
+            Console.WriteLine(center.AddShipment(shipment2));
 
-            Console.WriteLine(" After Updating ");
+            Console.WriteLine(" Shipment at index 0");
+            center[0].PrintShipment();
+            Console.WriteLine(" ----------------------------------------------------");
+            Console.WriteLine(" Shipment at index 0");
+            
+            center["SH1002"].PrintShipment();
 
-            shipment.PrintShipment();
+            #endregion
+
+
+
+
+
+
+
+
+
         }
     }
 }
 
-            #endregion
+            
 
 
 
