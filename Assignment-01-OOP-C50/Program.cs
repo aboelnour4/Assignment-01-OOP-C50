@@ -56,6 +56,7 @@ namespace Assignment_01_OOP_C50
 
             #endregion
 
+
             #region 2.Ceate a Shipment struct
 
             //DeliveryAddress address =
@@ -82,27 +83,111 @@ namespace Assignment_01_OOP_C50
 
             #region Create a DeliveryCenter struct 
 
+            //DeliveryCenter center = new DeliveryCenter();
+
+            //DeliveryAddress address = new DeliveryAddress("Cairo", "Nasr Street", 10);
+
+            //Shipment shipment1 = new Shipment(
+            //    "SH1001", "Laptop", 5, 20m, address
+            //);
+
+            //Shipment shipment2 = new Shipment(
+            //    "SH1002", "Mobile", 2, 15m, address
+            //);
+
+            //Console.WriteLine(center.AddShipment(shipment1));
+            //Console.WriteLine(center.AddShipment(shipment2));
+
+            //Console.WriteLine(" Shipment at index 0");
+            //center[0].PrintShipment();
+            //Console.WriteLine(" ----------------------------------------------------");
+            //Console.WriteLine(" Shipment at index 0");
+
+            //center["SH1002"].PrintShipment();
+
+            #endregion
+
+
+            #region Main
+
             DeliveryCenter center = new DeliveryCenter();
 
-            DeliveryAddress address = new DeliveryAddress("Cairo", "Nasr Street", 10);
+            for (int i = 0; i < 3; i++)
+            {
+                Console.WriteLine($" Enter Shipment {i + 1}");
 
-            Shipment shipment1 = new Shipment(
-                "SH1001", "Laptop", 5, 20m, address
-            );
+                Console.Write("Tracking Code ");
+                string code = Console.ReadLine() ?? "";
 
-            Shipment shipment2 = new Shipment(
-                "SH1002", "Mobile", 2, 15m, address
-            );
+                Console.Write("Description ");
+                string description = Console.ReadLine() ?? "";
 
-            Console.WriteLine(center.AddShipment(shipment1));
-            Console.WriteLine(center.AddShipment(shipment2));
+                Console.Write("Weight ");
+                double weight = Convert.ToDouble(Console.ReadLine());
 
-            Console.WriteLine(" Shipment at index 0");
-            center[0].PrintShipment();
-            Console.WriteLine(" ----------------------------------------------------");
-            Console.WriteLine(" Shipment at index 0");
-            
-            center["SH1002"].PrintShipment();
+                Console.Write("Delivery Fee ");
+                decimal fee = Convert.ToDecimal(Console.ReadLine());
+
+                Console.Write("City ");
+                string city = Console.ReadLine() ?? "";
+
+                Console.Write("Street ");
+                string street = Console.ReadLine() ?? "";
+
+                Console.Write("Building Number ");
+                int building = Convert.ToInt32(Console.ReadLine());
+
+                DeliveryAddress address =
+                    new DeliveryAddress(city, street, building);
+
+                Shipment shipment = new Shipment(code, description , weight,fee, address);
+
+                bool added = center.AddShipment(shipment);
+
+                if (added)
+                    Console.WriteLine("Shipment Add Successfully");
+                else
+                    Console.WriteLine("Delivery Center is Full");
+            }
+
+
+            for (int i = 0; i < 3; i++)
+            {
+                Console.WriteLine($" Shipment Number {i + 1}");
+                center[i].PrintShipment();
+            }
+
+            Console.Write(" Enter Tracking Code to Search ");
+            string searchCode = Console.ReadLine() ?? "";
+
+            Shipment result = center[searchCode];
+
+            if (!string.IsNullOrWhiteSpace(result.TrackingCode))
+            {
+                result.PrintShipment();
+            }
+            else
+            {
+                Console.WriteLine("Shipment not found.");
+            }
+
+
+            DeliveryAddress address1 =new DeliveryAddress("Cairo", "Nasr Street", 10);
+
+            DeliveryAddress address2 = address1;
+
+            address2.City = "Giza";
+            address2.Street = "Haram Street";
+            address2.BuildingNumber = 20;
+
+            Console.WriteLine(" Original Address ");
+
+            Console.WriteLine(address1.GetFullAddress());
+
+            Console.WriteLine(" copied Address ");
+
+            Console.WriteLine(address2.GetFullAddress());
+
 
             #endregion
 
@@ -115,8 +200,25 @@ namespace Assignment_01_OOP_C50
 
 
         }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     }
-}
+    }
+
+
 
             
 
