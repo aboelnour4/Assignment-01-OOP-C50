@@ -2,12 +2,12 @@
 using System.ComponentModel.DataAnnotations;
 using System.Security.Principal;
 using static System.Runtime.InteropServices.JavaScript.JSType;
-
+using System;
 namespace Assignment_01_OOP_C50
 {
     internal class Program
     {
-        static void Main(string[] args)
+        static void Main()
         {
             #region Q1
             //a)  What happens when a DeliveryAddress variable is copied into another variable and the copy is modified? 
@@ -40,6 +40,25 @@ namespace Assignment_01_OOP_C50
             #endregion
 
 
+            #region 1.Create a DeliveryAddress struct 
+            //DeliveryAddress address1 =
+            //new DeliveryAddress("Cairo", "Nasr Street", 10);
+
+            //DeliveryAddress address2 = address1;
+
+            //address2.City = "Giza";
+
+            //Console.WriteLine("Original Address:");
+            //Console.WriteLine(address1.GetFullAddress());
+
+            //Console.WriteLine("Copied Address:");
+            //Console.WriteLine(address2.GetFullAddress());
+
+            #endregion
+
+            #region 2.Ceate a Shipment struct
+
+            #endregion
 
 
 
@@ -48,6 +67,6 @@ namespace Assignment_01_OOP_C50
 
 
 
-    }
+        }
     }
     }
