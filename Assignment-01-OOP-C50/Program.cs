@@ -58,6 +58,28 @@ namespace Assignment_01_OOP_C50
 
             #region 2.Ceate a Shipment struct
 
+            DeliveryAddress address =
+                new DeliveryAddress("Cairo", "Nasr Street", 10);
+
+            Shipment shipment = new Shipment(
+                "SH1001",
+                "Laptop",
+                5,
+                20m,
+                address
+            );
+
+            shipment.PrintShipment();
+
+            shipment.UpdateDeliveryFee(30m);
+
+            Console.WriteLine(" After Updating ");
+
+            shipment.PrintShipment();
+        }
+    }
+}
+
             #endregion
 
 
@@ -67,6 +89,4 @@ namespace Assignment_01_OOP_C50
 
 
 
-        }
-    }
-    }
+
